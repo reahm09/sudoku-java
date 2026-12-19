@@ -44,6 +44,10 @@ public class Sudoku {
     JLabel textLabel = new JLabel();
     JPanel textPanel = new JPanel();
     JPanel boardPanel = new JPanel();
+    JPanel buttonsPanel = new JPanel(); 
+
+    JButton numSelected = null;
+    int errorCount = 0;
 
 
     Sudoku() {
@@ -64,6 +68,10 @@ public class Sudoku {
         boardPanel.setLayout(new GridLayout(9, 9));
         setUpTiles();
         frame.add(boardPanel, BorderLayout.CENTER);
+
+        buttonsPanel.setLayout(new GridLayout(1, 9));
+        setupButtons();
+        frame.add(buttonsPanel, BorderLayout.SOUTH);
 
         frame.setVisible(true);
     }
@@ -93,13 +101,59 @@ public class Sudoku {
                     tile.setBorder(BorderFactory.createMatteBorder(1, 1, 1, 5, Color.BLACK));
                 }
                 else {
-                    tile.setBorder(BorderFactory.createMatteBorder(1, 1, 1, 1, Color.BLACK));
+                    tile.setBorder(BorderFactory.createMatteBorder(1, 1, 1, 1, Color.BLACK)); 
                 }
 
                 tile.setFocusable(false);
                 boardPanel.add(tile);
+
+                tile.addActionListener(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        Tile tile = (Tile) e.getSource();
+                        int r = tile.r;
+                        int c = tile.c;
+                        if(numSelected != null) {
+                            if (tile.getText() != "") {
+                                return;
+                            }                            
+                            String numSelectedText = numSelected.getText();
+                            String tileSolution = String.valueOf(solution[r].charAt(c));
+                            if (tileSolution.equals(numSelectedText)) {
+                                tile.setText(numSelectedText);
+                            }
+                            else {
+                                errorCount +=1;
+                                textLabel.setText("Sudoku: " + String.valueOf(errorCount));
+                            }
+                        }
+                    }
+                });
                 
             }
+        }
+    }
+
+    void setupButtons() {
+        for (int i = 1; i < 10; i++) {
+            JButton button = new JButton();
+            button.setFont(new Font("Arial", Font.BOLD, 20));
+            button.setText(String.valueOf(i));
+            button.setFocusable(false);
+            button.setBackground(Color.WHITE);
+            buttonsPanel.add(button);
+
+            button.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    JButton button = (JButton) e.getSource();
+                    if (numSelected != null) {
+                        numSelected.setBackground(Color.WHITE);
+                    }
+                    numSelected = button;
+                    numSelected.setBackground(Color.LIGHT_GRAY);
+                }
+            });
         }
     }
 
