@@ -74,8 +74,28 @@ public class Sudoku {
                 Tile tile = new Tile(r, c);
                 char tileChar = puzzle[r].charAt(c);
                 if (tileChar != '-') {
+                    tile.setFont(new Font("Arial", Font.BOLD, 20));
                     tile.setText(String.valueOf(tileChar));
+                    tile.setBackground(Color.LIGHT_GRAY);
                 }
+                else {
+                    tile.setFont(new Font("Arial", Font.PLAIN, 20));
+                    tile.setBackground(Color.WHITE);
+                }
+
+                if ((r==2 && c==2) || (r==2 && c==5) || (r==5 && c==2) || (r==5 && c==5)) {
+                    tile.setBorder(BorderFactory.createMatteBorder(1, 1, 5, 5, Color.BLACK));
+                }
+                else if (r==2 || r==5) {
+                    tile.setBorder(BorderFactory.createMatteBorder(1, 1, 5, 1, Color.BLACK));
+                }
+                else if (c==2 || c==5) {
+                    tile.setBorder(BorderFactory.createMatteBorder(1, 1, 1, 5, Color.BLACK));
+                }
+                else {
+                    tile.setBorder(BorderFactory.createMatteBorder(1, 1, 1, 1, Color.BLACK));
+                }
+
                 tile.setFocusable(false);
                 boardPanel.add(tile);
                 
